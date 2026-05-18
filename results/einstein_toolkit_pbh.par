@@ -1,0 +1,28 @@
+# Einstein Toolkit PBH collapse starting template.
+# Review required before production use.
+# Toy spectrum amplitude=0.015, width=0.5, k0=290000.0 Mpc^-1
+
+ActiveThorns = "Time Carpet CarpetLib CarpetIOBasic IOUtil MoL ADMBase CoordBase Boundary"
+ActiveThorns = "$ActiveThorns ML_BSSN ML_BSSN_Helper"
+
+Cactus::cctk_itlast = 100000
+Cactus::terminate = "time"
+Cactus::cctk_final_time = 40.0
+
+Carpet::domain_from_coordbase = "yes"
+CoordBase::xmin = -80.0
+CoordBase::xmax =  80.0
+CoordBase::ymin = -80.0
+CoordBase::ymax =  80.0
+CoordBase::zmin = -80.0
+CoordBase::zmax =  80.0
+CoordBase::dx = 1.66666667
+CoordBase::dy = 1.66666667
+CoordBase::dz = 1.66666667
+
+IOBasic::outInfo_every = 16
+IOUtil::out_dir = "output-pbh-template"
+
+# TODO: replace this placeholder with a validated PBH initial-data thorn.
+# The toy Python model supplies amplitude and width metadata only; it does not
+# create a physically complete BSSN initial-data slice.

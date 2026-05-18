@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>PBH Lensing Demo</title>
+<style>body{margin:0;background:#080a0e;color:#edf2f7;font-family:Arial,sans-serif}main{max-width:980px;margin:auto;padding:24px}canvas{width:100%;height:520px;background:#020409;border:1px solid #334155}input{width:100%}</style>
+</head><body><main><h1>PBH Schwarzschild Lensing Toy Demo</h1>
+<p>Visual toy model for intuition only. Not a numerical-relativity render.</p>
+<label>Lens strength <input id="lens" type="range" min="0.2" max="2.5" step="0.05" value="1.1"></label>
+<canvas id="c" width="1200" height="650"></canvas></main><script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+function draw(){const L=+lens.value;x.clearRect(0,0,c.width,c.height);x.fillStyle='#020409';x.fillRect(0,0,c.width,c.height);
+for(let i=0;i<700;i++){const y=(i*37)%650,base=(i*91)%1200;let dx=base-600,dy=y-325,r=Math.hypot(dx,dy)+1,bend=130*L/(r+35);x.fillStyle=`hsl(${190+80*Math.sin(i)},70%,${45+20*Math.sin(i*3)}%)`;x.beginPath();x.arc(base+dx/r*bend,y+dy/r*bend,1.5,0,7);x.fill();}
+let g=x.createRadialGradient(600,325,70,600,325,270);g.addColorStop(0,'#000');g.addColorStop(.18,'#000');g.addColorStop(.21,'#f59e0b');g.addColorStop(.42,'#7c2d12');g.addColorStop(1,'rgba(0,0,0,0)');
+x.fillStyle=g;x.beginPath();x.arc(600,325,270,0,7);x.fill();x.fillStyle='#000';x.beginPath();x.arc(600,325,82,0,7);x.fill();requestAnimationFrame(draw)}draw();
+</script></body></html>

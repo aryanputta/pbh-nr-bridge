@@ -1,0 +1,17 @@
+# GRChombo PBH collapse starting template.
+# Review required before production use.
+verbosity = 2
+max_spatial_derivative_order = 4
+num_cells = 96 96 96
+domain_length = 160.0
+max_time = 40.0
+checkpoint_interval = 16
+plot_interval = 16
+
+# Toy spectrum metadata for downstream comparison.
+pbh_amplitude = 0.015
+pbh_width = 0.5
+pbh_k0_mpc = 290000.0
+
+# TODO: connect these metadata values to a reviewed scalar-field or curvature
+# initial-data implementation in the selected GRChombo application.
